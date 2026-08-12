@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FBB110 sem drama — Consignado + LGPD</title>
+<meta name="description" content="Revisão rápida e simulados para a certificação FEBRABAN FBB110 — Correspondente Consignado + LGPD." />
+<style>
+  :root{
+    --bg:#f5f7fb; --paper:#ffffff; --ink:#172033; --muted:#667085; --line:#e5e9f2;
+    --brand:#3b5bfd; --brand2:#6941c6; --good:#067647; --goodbg:#ecfdf3;
+    --warn:#b54708; --warnbg:#fffaeb; --bad:#b42318; --badbg:#fef3f2;
+    --shadow:0 12px 34px rgba(16,24,40,.08); --r:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--brand);text-decoration:none}
+  button{font:inherit}
+  .shell{max-width:1160px;margin:auto;padding:0 20px 56px}
+  .hero{padding:56px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:stretch}
+  .hero-main,.hero-side,.card,.quiz-wrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .hero-main{padding:36px;background:linear-gradient(135deg,#ffffff 0%,#f2f4ff 100%)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#eef1ff;color:#3448c5;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;letter-spacing:.02em}
+  h1{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.045em;margin:18px 0 16px}
+  .hero p{font-size:18px;color:var(--muted);max-width:720px;margin:0}
+  .hero-side{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+  .scorebox{font-size:54px;font-weight:900;letter-spacing:-.05em}.scorebox span{font-size:20px;color:var(--muted);font-weight:700}
+  .tiny{font-size:13px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.chip{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(245,247,251,.92);backdrop-filter:blur(12px);padding:10px 0;border-bottom:1px solid rgba(229,233,242,.8)}
+  .nav-inner{max-width:1160px;margin:auto;padding:0 20px;display:flex;gap:8px;overflow:auto;white-space:nowrap}
+  .nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#344054;font-weight:700;font-size:13px}
+  section{margin-top:34px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:0 2px 14px}.section-head h2{font-size:28px;letter-spacing:-.025em;margin:0}.section-head p{margin:0;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid.two{grid-template-columns:repeat(2,1fr)}
+  .card{padding:20px;box-shadow:none}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted)}
+  .priority{border-top:4px solid var(--brand)}
+  .must{display:inline-block;background:#eef1ff;color:#3448c5;border-radius:8px;padding:3px 7px;font-size:11px;font-weight:900;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fact{background:#101828;color:white;padding:18px;border-radius:16px;min-height:130px}.fact b{display:block;font-size:25px;letter-spacing:-.03em;margin-bottom:6px}.fact span{font-size:13px;color:#d0d5dd}
+  .alert{padding:16px 18px;border-radius:14px;background:var(--warnbg);color:#7a2e0e;border:1px solid #fedf89;margin:14px 0;font-size:14px}.alert.good{background:var(--goodbg);color:#05603a;border-color:#abefc6}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}summary{cursor:pointer;padding:18px 20px;font-weight:850;display:flex;justify-content:space-between;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{border-bottom:1px solid var(--line)}.detail-body{padding:18px 20px 22px;color:#344054}.detail-body ul{margin:8px 0 0;padding-left:20px}.detail-body li{margin:7px 0}.key{font-weight:800;color:#101828}.mini-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.mini-table th,.mini-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.mini-table th{color:#475467}
+  .quiz-wrap{padding:24px;box-shadow:none}.quiz-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#eef1ff;color:#3448c5}.btn.primary{background:var(--brand);color:#fff}.btn.dark{background:#101828;color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line);color:#344054}.btn:disabled{opacity:.5;cursor:not-allowed}
+  .quiz-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin:8px 0 12px}.progress{height:9px;background:#eef2f6;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:.25s}
+  .question{font-size:20px;font-weight:850;margin:22px 0 14px;letter-spacing:-.01em}.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;text-align:left;cursor:pointer;color:#344054}.answer:hover{border-color:#b3bfff}.answer.correct{background:var(--goodbg);border-color:#75e0a7;color:#05603a}.answer.wrong{background:var(--badbg);border-color:#fda29b;color:#912018}.explain{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);display:none}.explain.show{display:block}.quiz-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+  .result{display:none;text-align:center;padding:20px 4px}.result.show{display:block}.result .big{font-size:64px;font-weight:950;letter-spacing:-.06em}.pass{color:var(--good)}.fail{color:var(--bad)}
+  .study-plan{counter-reset:step}.study-step{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}.study-step:last-child{border-bottom:0}.study-step:before{counter-increment:step;content:counter(step);width:38px;height:38px;border-radius:50%;background:#eef1ff;color:#3448c5;display:grid;place-items:center;font-weight:900}
+  .sources{font-size:13px;color:var(--muted)}.sources li{margin:7px 0}
+  .footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+  .badge-now{background:#fef3f2;color:#b42318;padding:3px 7px;border-radius:7px;font-size:11px;font-weight:900}
+  @media(max-width:880px){.hero{grid-template-columns:1fr}.grid,.grid.two,.facts{grid-template-columns:1fr 1fr}.hero-main{padding:26px}}
+  @media(max-width:600px){.shell{padding:0 14px 40px}.nav-inner{padding:0 14px}.hero{padding-top:28px}.grid,.grid.two,.facts{grid-template-columns:1fr}h1{font-size:46px}.hero-main{padding:22px}.hero-side{padding:20px}.section-head{display:block}.section-head p{margin-top:5px}.quiz-wrap{padding:18px}.fact{min-height:auto}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-inner">
+  <a href="#inicio">Início</a><a href="#decore">Decore primeiro</a><a href="#topicos">Tópicos</a><a href="#simulado">Simulados</a><a href="#reta-final">Reta final</a><a href="#fontes">Fontes</a>
+</div></div>
+<main class="shell" id="inicio">
+  <div class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">🎯 FBB110 • Correspondente Consignado + LGPD</div>
+      <h1>Sem drama.<br>É prova de repetição.</h1>
+      <p>O objetivo aqui não é virar especialista em banco. É reconhecer os conceitos que mais se repetem, evitar pegadinhas e chegar em <b>28 acertos ou mais</b>.</p>
+      <div class="chips"><span class="chip">40 questões</span><span class="chip">1h30</span><span class="chip">70% para passar</span><span class="chip">Sem módulo de veículos</span></div>
+    </div>
+    <div class="hero-side">
+      <div><div class="tiny">META MÍNIMA</div><div class="scorebox">28<span>/40</span></div><p class="tiny">Treine mirando 32+ para chegar com folga.</p></div>
+      <div class="alert good"><b>Regra deste site:</b> se uma explicação estiver ficando complicada demais, provavelmente você está estudando além do necessário para esta prova.</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="alert"><b>Antes de começar:</b> pelo formato de 40 questões com Consignado + LGPD, este material foi montado para a <b>FBB110</b>. A FBB100 completa tem escopo maior. E “servidor público” não tem uma margem única para todos os entes — quando falarmos de margem pública, identificaremos o regime.</div>
+  </section>
+
+  <section id="decore">
+    <div class="section-head"><div><h2>Decore isso primeiro</h2><p>É o bloco com melhor custo-benefício da prova.</p></div></div>
+    <div class="facts">
+      <div class="fact"><b>↑ desconto = ↓ VP</b><span>Quanto maior a taxa de desconto, menor o valor presente.</span></div>
+      <div class="fact"><b>CET ≠ juros</b><span>CET reúne juros + tarifas + tributos + seguros e demais custos obrigatórios da operação.</span></div>
+      <div class="fact"><b>SAC: parcela ↓</b><span>Amortização constante; os juros caem com o saldo devedor e a prestação tende a diminuir.</span></div>
+      <div class="fact"><b>PRICE: parcela =</b><span>Prestação periódica uniforme, com composição de juros e amortização mudando ao longo do tempo.</span></div>
+      <div class="fact"><b>CMN → diretrizes</b><span>É o órgão máximo normativo do SFN. Define diretrizes das políticas monetária e de crédito.</span></div>
+      <div class="fact"><b>BCB → executa</b><span>Executa políticas e supervisiona instituições do Sistema Financeiro Nacional.</span></div>
+      <div class="fact"><b>ANPD → LGPD</b><span>Regulamenta, orienta e fiscaliza a proteção de dados pessoais.</span></div>
+      <div class="fact"><b>FEBRABAN: adesão voluntária</b><span>A adesão à Autorregulação Bancária é facultativa; quem adere assume os compromissos do sistema.</span></div>
+      <div class="fact"><b>SAC: 7 dias</b><span>Demanda registrada no SAC: resposta em até 7 dias corridos, salvo regra específica mais favorável.</span></div>
+      <div class="fact"><b>Ouvidoria: 10 úteis</b><span>Instituições financeiras: prazo de resposta da ouvidoria de até 10 dias úteis.</span></div>
+      <div class="fact"><b>PLD: 10 anos</b><span>Registros exigidos pela Circular BCB 3.978/2020 devem ser conservados por, no mínimo, 10 anos.</span></div>
+      <div class="fact"><b>Venda casada = não</b><span>Não pode condicionar um produto/serviço à contratação de outro sem liberdade real de escolha.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><h2>Margens que merecem atenção</h2><p>Este é um ponto em que material antigo derruba gente.</p></div></div>
+    <div class="grid">
+      <div class="card priority"><span class="must">INSS</span><h3>45% no total</h3><p><b>35%</b> empréstimos/financiamentos/arrendamento + <b>5%</b> cartão de crédito consignado + <b>5%</b> cartão consignado de benefício.</p></div>
+      <div class="card priority"><span class="must">CLT • Crédito do Trabalhador</span><h3>Até 35%</h3><p>A parcela mensal deve respeitar o limite de até <b>35% da remuneração disponível</b>, conforme a sistemática vigente do programa.</p></div>
+      <div class="card priority"><span class="must">Servidor federal • 2026</span><h3>40% global <span class="badge-now">regra 2026</span></h3><p>No Executivo federal, a margem global de consignações facultativas passou a <b>40%</b> em 2026 e está em transição. Não generalize esse número para estados e municípios.</p></div>
+    </div>
+    <div class="alert"><b>Pegadinha clássica:</b> “margem do servidor público” sem dizer o ente pode ser uma questão mal formulada. Na vida real, estado e município podem ter regras próprias. Na prova, leia o enunciado inteiro antes de marcar um percentual.</div>
+  </section>
+
+  <section id="topicos">
+    <div class="section-head"><div><h2>Tópicos essenciais</h2><p>Abra um por vez. Não precisa estudar tudo de uma vez.</p></div></div>
+
+    <details open><summary>1. Práticas abusivas, CDC e cobrança <span>→ cai muito</span></summary><div class="detail-body">
+      <ul>
+        <li><span class="key">Venda casada:</span> condicionar um produto/serviço à aquisição de outro. É prática abusiva.</li>
+        <li><span class="key">Prática indecorosa:</span> conduta incompatível com boa-fé, ética e respeito ao consumidor. Pense em pressão, engano, ocultação de informação relevante ou abordagem imprópria.</li>
+        <li><span class="key">Cobrança:</span> o consumidor inadimplente não pode ser exposto ao ridículo nem sofrer ameaça/constrangimento.</li>
+        <li><span class="key">Tarifas:</span> não é “pode cobrar qualquer coisa se estiver no contrato”. A cobrança depende de autorização normativa e do serviço efetivamente previsto/prestado.</li>
+        <li><span class="key">INSS — cartão consignado:</span> a regulamentação admite tarifa de emissão do cartão dentro dos limites vigentes; não confunda com tarifa de manutenção/anuidade ou TAC, que não devem ser tratadas como automaticamente permitidas.</li>
+        <li><span class="key">Superendividamento:</span> o CDC permite processo de repactuação das dívidas de consumo da pessoa natural superendividada, preservando o mínimo existencial.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>2. Consignado, folha e autorizações <span>→ campeão de prova</span></summary><div class="detail-body">
+      <ul>
+        <li><span class="key">Consignação compulsória:</span> desconto obrigatório por lei, decisão judicial ou outra hipótese normativa aplicável.</li>
+        <li><span class="key">Consignação facultativa:</span> depende de autorização do titular e respeita a margem consignável.</li>
+        <li><span class="key">Consignado não é financiamento vinculado:</span> em regra, empréstimo consignado libera dinheiro para livre utilização; financiamento é ligado à aquisição de um bem/serviço específico.</li>
+        <li><span class="key">Liquidação antecipada:</span> o consumidor pode quitar antecipadamente, total ou parcialmente, com redução proporcional dos juros e demais acréscimos correspondentes ao período antecipado.</li>
+        <li><span class="key">CLT:</span> a autorização de desconto ligada ao contrato de crédito consignado tem regime legal próprio; não trate “cancelar a autorização” como se isso apagasse uma dívida já contratada.</li>
+        <li><span class="key">O que pode descontar:</span> depende da lei/regra do vínculo e da autorização. A prova costuma testar a diferença entre descontos legais/obrigatórios e descontos facultativos autorizados.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>3. Matemática financeira sem sofrimento <span>→ interpretação > conta</span></summary><div class="detail-body">
+      <table class="mini-table"><tr><th>Termo</th><th>Tradução simples</th></tr>
+        <tr><td>Capital / principal</td><td>Valor inicial da operação.</td></tr>
+        <tr><td>Valor presente (VP)</td><td>Quanto um fluxo futuro vale hoje.</td></tr>
+        <tr><td>Valor futuro / montante</td><td>Capital somado aos juros acumulados.</td></tr>
+        <tr><td>Juros</td><td>Custo/remuneração do dinheiro no tempo.</td></tr>
+        <tr><td>Desconto</td><td>Redução aplicada para trazer um valor futuro para o presente.</td></tr>
+      </table>
+      <ul>
+        <li><span class="key">Juros simples:</span> juros calculados sempre sobre o capital inicial.</li>
+        <li><span class="key">Juros compostos:</span> juros incidem sobre o saldo acumulado — “juros sobre juros”.</li>
+        <li><span class="key">Taxa nominal:</span> taxa declarada, que pode precisar ser convertida conforme a periodicidade de capitalização.</li>
+        <li><span class="key">Taxa efetiva:</span> mostra o efeito real da capitalização no período considerado.</li>
+        <li><span class="key">Taxas equivalentes:</span> em períodos diferentes, produzem o mesmo resultado financeiro.</li>
+        <li><span class="key">SAC:</span> amortização constante; parcelas tendem a cair.</li>
+        <li><span class="key">PRICE:</span> prestações uniformes; no começo há maior peso de juros.</li>
+        <li><span class="key">CET:</span> custo total da operação expresso como taxa; é mais amplo que a taxa de juros.</li>
+      </ul>
+      <div class="alert good"><b>Atalho:</b> se a questão disser “a taxa de desconto aumentou” e o fluxo futuro ficou igual, o valor presente cai. Se disser “juros compostos”, pense em juros sobre saldo acumulado.</div>
+    </div></details>
+
+    <details><summary>4. SFN: CMN, Banco Central, CAIXA e FEBRABAN</summary><div class="detail-body">
+      <ul>
+        <li><span class="key">CMN:</span> órgão máximo normativo do Sistema Financeiro Nacional; formula diretrizes das políticas monetária e de crédito.</li>
+        <li><span class="key">Banco Central:</span> executa políticas, supervisiona instituições autorizadas, atua na estabilidade do sistema e no funcionamento adequado do mercado financeiro.</li>
+        <li><span class="key">FEBRABAN:</span> entidade representativa do setor bancário; não é órgão público regulador e não substitui o BCB.</li>
+        <li><span class="key">Autorregulação FEBRABAN:</span> adesão voluntária. As instituições aderentes se comprometem com as normas do sistema.</li>
+        <li><span class="key">CAIXA:</span> é a operadora das Loterias Federais em regime de exclusividade. Também exerce papéis relevantes na execução de políticas públicas — mas não confunda isso com “ser o Banco Central”.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>5. LGPD e ANPD <span>→ decore os papéis</span></summary><div class="detail-body">
+      <ul>
+        <li><span class="key">Dado pessoal:</span> informação relacionada a pessoa natural identificada ou identificável.</li>
+        <li><span class="key">Dado pessoal sensível:</span> origem racial/étnica, convicção religiosa, opinião política, filiação sindical ou a organização religiosa/filosófica/política, saúde, vida sexual, dado genético ou biométrico ligado a pessoa natural.</li>
+        <li><span class="key">Titular:</span> pessoa natural a quem os dados se referem.</li>
+        <li><span class="key">Controlador:</span> decide sobre o tratamento dos dados.</li>
+        <li><span class="key">Operador:</span> trata os dados em nome do controlador.</li>
+        <li><span class="key">Encarregado (DPO):</span> canal de comunicação entre controlador, titulares e ANPD; também orienta práticas internas e recebe comunicações.</li>
+        <li><span class="key">ANPD:</span> autoridade pública responsável por zelar, regulamentar e fiscalizar a proteção de dados pessoais.</li>
+        <li><span class="key">Consentimento:</span> é uma base legal possível, não a única. Não marque “sempre precisa de consentimento”.</li>
+        <li><span class="key">Princípios:</span> finalidade, adequação, necessidade, livre acesso, qualidade, transparência, segurança, prevenção, não discriminação e responsabilização.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>6. SAC, Ouvidoria e canais de reclamação</summary><div class="detail-body">
+      <table class="mini-table"><tr><th>Canal</th><th>Para que serve</th><th>Prazo que vale decorar</th></tr>
+        <tr><td>SAC</td><td>Resolver demandas de informação, dúvida, reclamação, contestação, suspensão/cancelamento etc.</td><td>Resposta à demanda em até <b>7 dias corridos</b>, conforme Decreto do SAC.</td></tr>
+        <tr><td>Ouvidoria de instituição financeira</td><td>Instância final interna para demandas não resolvidas satisfatoriamente pelos canais primários.</td><td>Resposta conclusiva em até <b>10 dias úteis</b>.</td></tr>
+        <tr><td>Consumidor.gov.br</td><td>Plataforma pública de solução direta entre consumidor e empresa participante.</td><td>Empresa tem até <b>10 dias</b> para responder.</td></tr>
+      </table>
+      <div class="alert"><b>Pegadinha:</b> SAC e Ouvidoria não são sinônimos. A Ouvidoria normalmente entra como instância de tratamento de demandas que não tiveram solução satisfatória nos canais habituais.</div>
+    </div></details>
+
+    <details><summary>7. Crédito, risco, análise e idoneidade</summary><div class="detail-body">
+      <ul>
+        <li><span class="key">Risco de crédito:</span> possibilidade de o devedor não cumprir a obrigação como contratado.</li>
+        <li><span class="key">Análise:</span> considera capacidade de pagamento, renda, comprometimento, histórico, cadastro, garantias quando existirem e coerência das informações.</li>
+        <li><span class="key">Idoneidade:</span> reputação/conduta e confiabilidade do cliente ou partes envolvidas, dentro dos critérios legais e de risco.</li>
+        <li><span class="key">Concentração de dívida:</span> maior comprometimento de renda pode aumentar risco; margem disponível não significa aprovação automática.</li>
+        <li><span class="key">PLD/FT:</span> movimentação incompatível, dados inconsistentes e comportamento atípico podem exigir diligência adicional e análise.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>8. Contratos de crédito: quem é quem</summary><div class="detail-body">
+      <ul>
+        <li><span class="key">Credor:</span> quem tem o direito de receber.</li>
+        <li><span class="key">Devedor / mutuário:</span> quem recebe o crédito e assume a obrigação de pagar. “Mutuário” é a parte que recebe o valor no contrato de mútuo.</li>
+        <li><span class="key">Avalista:</span> garante obrigação cambial/título, conforme a natureza do instrumento.</li>
+        <li><span class="key">Fiador:</span> garante obrigação por fiança; não é sinônimo técnico de avalista.</li>
+        <li><span class="key">CCB:</span> Cédula de Crédito Bancário — título que formaliza operação de crédito com instituição financeira/entidade autorizada nas hipóteses legais.</li>
+        <li><span class="key">Nota promissória:</span> promessa de pagamento de quantia determinada.</li>
+        <li><span class="key">Inadimplemento:</span> descumprimento da obrigação, podendo gerar encargos previstos e medidas de cobrança dentro dos limites legais.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>9. PLD/FT, cadastro e conservação de registros</summary><div class="detail-body">
+      <ul>
+        <li><span class="key">Conheça seu cliente (KYC):</span> identificar, qualificar e manter dados compatíveis com o relacionamento e risco.</li>
+        <li><span class="key">Operações suspeitas:</span> não se define suspeição só por “valor alto”; contexto, perfil, origem/destino e atipicidade importam.</li>
+        <li><span class="key">Conservação:</span> na Circular BCB 3.978/2020, os registros ali previstos devem ser mantidos por <b>no mínimo 10 anos</b>, conforme o tipo de informação e marco de contagem definido na norma.</li>
+        <li><span class="key">Sigilo:</span> dados bancários e cadastrais não podem ser compartilhados livremente só porque são úteis comercialmente.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>10. Extras que podem aparecer: CDC-I, portabilidade e repactuação</summary><div class="detail-body">
+      <ul>
+        <li><span class="key">CDC-I:</span> Crédito Direto ao Consumidor com Interveniência. Há um terceiro interveniente ligado à operação (por exemplo, estabelecimento comercial/conveniado), diferentemente de um CDC puro concedido diretamente ao consumidor.</li>
+        <li><span class="key">Portabilidade de crédito:</span> transferência de uma operação para outra instituição, seguindo as regras aplicáveis; não é “fazer um empréstimo novo qualquer e chamar de portabilidade”.</li>
+        <li><span class="key">Repactuação por superendividamento:</span> pode reunir credores para construir plano de pagamento, preservando o mínimo existencial; o CDC prevê plano com prazo máximo de 5 anos no processo do art. 104-A.</li>
+        <li><span class="key">Cadastro Positivo:</span> reúne histórico de crédito/pagamentos conforme a legislação própria e regras de proteção de dados; não é uma “lista de inadimplentes”.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="simulado">
+    <div class="section-head"><div><h2>Simulados</h2><p>Faça por tópico ou uma prova completa de 40 questões.</p></div></div>
+    <div class="quiz-wrap">
+      <div class="quiz-toolbar" id="quizButtons"></div>
+      <div id="quizArea" style="display:none">
+        <div class="quiz-meta"><span id="quizTitle"></span><span id="quizScore">0 acertos</span></div>
+        <div class="progress"><div id="quizProgress"></div></div>
+        <div class="question" id="questionText"></div>
+        <div class="answers" id="answers"></div>
+        <div class="explain" id="explain"></div>
+        <div class="quiz-actions"><button class="btn primary" id="nextBtn" disabled>Próxima</button></div>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <section id="reta-final">
+    <div class="section-head"><div><h2>Reta final de estudo</h2><p>Se ela tiver pouco tempo, eu faria exatamente nessa ordem.</p></div></div>
+    <div class="card study-plan">
+      <div class="study-step"><div><b>20 min — Decore as pegadinhas</b><br><span class="tiny">Venda casada, CET, SAC x PRICE, VP x taxa de desconto, CMN x BCB, ANPD, SAC x Ouvidoria.</span></div></div>
+      <div class="study-step"><div><b>25 min — Consignado e margens</b><br><span class="tiny">INSS, CLT, regra do servidor federal, facultativa x compulsória, liquidação antecipada.</span></div></div>
+      <div class="study-step"><div><b>20 min — LGPD</b><br><span class="tiny">Dado pessoal/sensível, titular, controlador, operador, encarregado, ANPD, bases legais.</span></div></div>
+      <div class="study-step"><div><b>15 min — Atendimento e PLD</b><br><span class="tiny">SAC 7 dias, Ouvidoria 10 úteis, registros PLD 10 anos, risco e cadastro.</span></div></div>
+      <div class="study-step"><div><b>30–45 min — Um simulado completo</b><br><span class="tiny">Meta: 32/40. Errou? Leia a explicação e refaça só o tópico mais fraco.</span></div></div>
+    </div>
+  </section>
+
+  <section id="fontes">
+    <div class="section-head"><div><h2>Fontes oficiais usadas</h2><p>Regras conferidas em agosto de 2026.</p></div></div>
+    <div class="card sources"><ul>
+      <li><a target="_blank" href="https://portal.febraban.org.br/pagina/3295/86/pt-br/certificacao">FEBRABAN Educação — certificações</a> e Central de Ajuda da FBB110.</li>
+      <li><a target="_blank" href="https://www.gov.br/servidor/pt-br/acesso-a-informacao/faq/sou-gov.br/consignacoes/margem-consignavel-regras-e-limites-a-partir-de-2026">Gov.br — margem consignável do Executivo federal a partir de 2026</a>.</li>
+      <li><a target="_blank" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14431.htm">Lei 14.431/2022 — regras de margem consignável</a>.</li>
+      <li><a target="_blank" href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.820compilado.htm">Lei 10.820/2003 — consignado</a>.</li>
+      <li><a target="_blank" href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm">Código de Defesa do Consumidor</a> e <a target="_blank" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm">Lei do Superendividamento</a>.</li>
+      <li><a target="_blank" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11034.htm">Decreto 11.034/2022 — SAC</a>.</li>
+      <li><a target="_blank" href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4860">Resolução CMN 4.860 — Ouvidorias</a>.</li>
+      <li><a target="_blank" href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Circular&numero=3978">Circular BCB 3.978/2020 — PLD/FT</a>.</li>
+      <li><a target="_blank" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2018/lei/l13709.htm">LGPD</a> e <a target="_blank" href="https://www.gov.br/anpd/pt-br">ANPD</a>.</li>
+      <li><a target="_blank" href="https://www.autorregulacaobancaria.com.br/">Sistema de Autorregulação Bancária FEBRABAN</a>.</li>
+    </ul><p><b>Nota:</b> normas de consignado mudam com frequência. Este material prioriza o que costuma ser cobrado e sinaliza regras que podem variar por regime.</p></div>
+  </section>
+
+  <div class="footer">Feito para passar, não para fazer pós-graduação em banco 😄<br>Material de revisão — não substitui o conteúdo oficial da certificação nem normas vigentes.</div>
+</main>
+
+<script>
+const BANK = [
+// Consumidor / CDC
+{c:'CDC',q:'Um correspondente informa que o empréstimo só será liberado se o cliente também contratar um seguro opcional. Essa conduta é:',a:['Permitida se o seguro for barato','Venda casada e prática abusiva','Obrigatória em todo consignado','Uma exigência do Banco Central'],k:1,e:'Condicionar a contratação principal a outro produto sem liberdade real de escolha caracteriza venda casada.'},
+{c:'CDC',q:'Na cobrança de uma dívida, o consumidor inadimplente:',a:['Pode ser exposto ao ridículo se houver atraso superior a 30 dias','Pode sofrer ameaça para acelerar o pagamento','Não pode ser exposto ao ridículo nem submetido a constrangimento ou ameaça','Perde a proteção do CDC'],k:2,e:'O CDC protege também o consumidor inadimplente contra métodos abusivos de cobrança.'},
+{c:'CDC',q:'Qual frase está correta sobre tarifas bancárias?',a:['Tudo que estiver no contrato pode ser cobrado','Toda tarifa é proibida','A cobrança depende das regras aplicáveis e do serviço previsto/prestado','Correspondente pode criar tarifa própria'],k:2,e:'Tarifas não são livres só porque aparecem no contrato; precisam respeitar a regulamentação aplicável.'},
+{c:'CDC',q:'A repactuação de dívidas por superendividamento busca principalmente:',a:['Apagar todas as dívidas do consumidor','Reunir credores e viabilizar plano de pagamento preservando o mínimo existencial','Transferir a dívida automaticamente para o Banco Central','Transformar toda dívida em consignado'],k:1,e:'A lógica da Lei do Superendividamento é reorganizar as dívidas de consumo, preservando o mínimo existencial.'},
+{c:'CDC',q:'No processo de repactuação do art. 104-A do CDC, o plano de pagamento pode prever prazo máximo de:',a:['12 meses','24 meses','5 anos','10 anos'],k:2,e:'O CDC prevê plano de pagamento com prazo máximo de 5 anos nesse procedimento.'},
+{c:'CDC',q:'“Prática indecorosa”, em contexto de relacionamento com cliente, deve ser entendida como:',a:['Uma forma de desconto financeiro','Conduta incompatível com ética, boa-fé e respeito ao consumidor','Uma modalidade de crédito','Uma tarifa permitida'],k:1,e:'A expressão remete a comportamento impróprio/incompatível com os deveres de boa-fé e respeito ao cliente.'},
+{c:'CDC',q:'O consumidor tem direito à liquidação antecipada de débito:',a:['Somente se pagar multa','Com redução proporcional dos juros e acréscimos relativos ao período antecipado','Sem qualquer redução de encargos futuros','Somente após metade do contrato'],k:1,e:'A liquidação antecipada, total ou parcial, deve trazer redução proporcional dos encargos futuros correspondentes.'},
+{c:'CDC',q:'Qual alternativa melhor descreve o CDC (Crédito Direto ao Consumidor)?',a:['Crédito destinado exclusivamente à compra de imóveis','Crédito para aquisição de bens/serviços de consumo, conforme a modalidade contratada','Crédito exclusivo para empresas','Depósito compulsório'],k:1,e:'CDC é uma modalidade de crédito ao consumidor; não se limita a veículos e não é um depósito.'},
+
+// Consignado
+{c:'Consignado',q:'No INSS, qual composição de margem é a referência legal clássica vigente para beneficiários abrangidos?',a:['30% total','35% total','45% total: 35% + 5% + 5%','50% total'],k:2,e:'A referência é 45% no total: 35% para empréstimos/financiamentos/arrendamento, 5% para cartão de crédito consignado e 5% para cartão consignado de benefício.'},
+{c:'Consignado',q:'No Crédito do Trabalhador (CLT), a parcela do consignado observa, em regra, limite de até:',a:['20%','25%','30%','35% da remuneração disponível'],k:3,e:'A sistemática do Crédito do Trabalhador trabalha com limite de até 35% da remuneração disponível para a parcela.'},
+{c:'Consignado',q:'Sobre a margem de servidor público, a afirmação mais segura é:',a:['É sempre 45% no Brasil inteiro','É sempre 35%','Pode variar conforme o ente e o regime; é preciso identificar a regra aplicável','Servidor público não pode ter consignado'],k:2,e:'Estados e municípios podem ter regras próprias. Para servidor federal, há norma federal específica.'},
+{c:'Consignado',q:'No Executivo federal, a margem global de consignações facultativas em 2026 passou a:',a:['30%','35%','40%','50%'],k:2,e:'Em 2026 entrou em vigor regra transitória de 40% de margem global no Executivo federal.'},
+{c:'Consignado',q:'Consignação compulsória é aquela:',a:['Escolhida livremente pelo servidor sem qualquer regra','Que decorre de lei, decisão judicial ou outra hipótese obrigatória aplicável','Que só existe para cartão','Que sempre pode ser cancelada sem efeito'],k:1,e:'Compulsória é a consignação de caráter obrigatório, por fundamento legal/judicial ou normativo pertinente.'},
+{c:'Consignado',q:'Consignação facultativa, por sua vez:',a:['Independe de autorização do titular','Depende de autorização e da observância da margem e regras do vínculo','É sinônimo de imposto','Só pode ser feita pelo empregador sem contrato'],k:1,e:'A facultativa nasce da manifestação/autorização do titular e deve observar margem e regras aplicáveis.'},
+{c:'Consignado',q:'O empréstimo consignado é, em regra:',a:['Crédito com uso do dinheiro necessariamente vinculado à compra de um veículo','Crédito com pagamento das parcelas por desconto, normalmente com livre utilização do valor pelo tomador','Financiamento imobiliário obrigatório','Cartão de crédito'],k:1,e:'Empréstimo consignado tem forma de pagamento vinculada à folha/benefício, mas o dinheiro normalmente é de livre uso.'},
+{c:'Consignado',q:'Financiamento difere de um empréstimo pessoal porque, em geral:',a:['O financiamento é vinculado à aquisição de um bem ou serviço específico','Financiamento nunca tem juros','Empréstimo pessoal só pode comprar veículos','São exatamente a mesma coisa'],k:0,e:'No financiamento, o crédito costuma ter destinação vinculada ao bem/serviço financiado.'},
+{c:'Consignado',q:'Se existe saldo devedor de consignado, simplesmente “cancelar a autorização de desconto”:',a:['Apaga a dívida','Não transforma a dívida em inexistente; o contrato e as regras próprias continuam relevantes','É obrigatório para a instituição','Sempre converte o saldo em doação'],k:1,e:'Autorização de desconto e existência da obrigação não são a mesma coisa. O tratamento depende da modalidade e da regra aplicável.'},
+{c:'Consignado',q:'No cartão consignado do INSS, qual cobrança NÃO deve ser tratada como automaticamente permitida?',a:['Tarifa de emissão dentro da regra aplicável','Anuidade/manutenção recorrente como se fosse livre','Encargos financeiros contratados dentro dos limites legais','IOF quando incidente'],k:1,e:'A regulamentação permite hipóteses específicas, como emissão dentro de limite, mas não autoriza uma anuidade/manutenção livre.'},
+
+// Matemática
+{c:'Matemática',q:'Se a taxa de desconto aumenta e o valor futuro permanece o mesmo, o valor presente tende a:',a:['Aumentar','Diminuir','Ficar sempre igual','Virar zero obrigatoriamente'],k:1,e:'Quanto maior a taxa usada para descontar um fluxo futuro, menor seu valor hoje.'},
+{c:'Matemática',q:'Capital (ou principal) é:',a:['O valor inicial da operação','Somente o juro pago','O valor da última parcela','Uma tarifa'],k:0,e:'Capital/principal é o valor base inicial sobre o qual a operação se desenvolve.'},
+{c:'Matemática',q:'Montante, em linguagem financeira básica, é:',a:['Capital menos todos os juros','Capital acrescido dos juros acumulados','Somente o desconto','Somente o IOF'],k:1,e:'Montante é o valor acumulado: capital + juros.'},
+{c:'Matemática',q:'Juros compostos significam que:',a:['Os juros incidem sempre apenas sobre o capital inicial','Há juros sobre o saldo acumulado, incluindo juros anteriores','Não existe capitalização','A taxa sempre diminui'],k:1,e:'É o efeito de “juros sobre juros”: a base de cálculo incorpora a acumulação anterior.'},
+{c:'Matemática',q:'Em juros simples, os juros são calculados:',a:['Sempre sobre o capital inicial','Sobre o montante acumulado a cada período','Somente no último dia','Sem taxa'],k:0,e:'Nos juros simples, a base permanece o capital inicial.'},
+{c:'Matemática',q:'O CET serve para:',a:['Mostrar apenas a taxa nominal de juros','Expressar o custo total da operação, incluindo os componentes exigidos pela regulamentação','Mostrar apenas o IOF','Substituir o contrato'],k:1,e:'O Custo Efetivo Total agrega os custos da operação em uma taxa comparável.'},
+{c:'Matemática',q:'Se duas propostas têm a mesma taxa de juros, mas uma possui custos obrigatórios adicionais maiores, é possível que:',a:['O CET dessa proposta seja maior','O CET seja necessariamente igual','CET não mude com outros custos','A taxa de desconto seja zero'],k:0,e:'CET inclui outros custos além dos juros; por isso pode diferir mesmo com taxa de juros igual.'},
+{c:'Matemática',q:'No SAC:',a:['A amortização é constante e as parcelas tendem a diminuir','As parcelas aumentam para sempre','Não existe juros','A amortização é sempre zero'],k:0,e:'SAC = Sistema de Amortização Constante. Com o saldo caindo, o juro cai e a prestação tende a cair.'},
+{c:'Matemática',q:'Na Tabela PRICE, a característica mais conhecida é:',a:['Prestação periódica uniforme, dadas as condições do contrato','Amortização sempre constante','Ausência de juros','Parcelas necessariamente crescentes'],k:0,e:'Na Price, as prestações são uniformes; a proporção entre juros e amortização muda ao longo do tempo.'},
+{c:'Matemática',q:'Taxas equivalentes são taxas que:',a:['Têm sempre o mesmo número escrito','Em períodos diferentes, produzem o mesmo resultado financeiro','Nunca podem ser comparadas','Só existem em juros simples'],k:1,e:'Equivalência significa gerar o mesmo fator de acumulação no horizonte considerado.'},
+{c:'Matemática',q:'Taxa efetiva é melhor entendida como:',a:['Taxa que reflete a capitalização efetivamente ocorrida no período considerado','Uma taxa sem qualquer capitalização','Sinônimo obrigatório de CET','Um tipo de tarifa'],k:0,e:'A taxa efetiva representa o efeito real da capitalização no período.'},
+{c:'Matemática',q:'Valor futuro é:',a:['O valor de hoje trazido para trás','O valor acumulado em uma data futura','Apenas a tarifa de cadastro','Sempre igual ao capital inicial'],k:1,e:'Valor futuro é o equivalente acumulado do capital numa data futura.'},
+
+// SFN / Febraban
+{c:'SFN',q:'Quem define as grandes diretrizes das políticas monetária e de crédito no SFN?',a:['ANPD','CMN','SAC','FEBRABAN'],k:1,e:'O Conselho Monetário Nacional é o órgão superior normativo do SFN.'},
+{c:'SFN',q:'Qual é uma função típica do Banco Central do Brasil?',a:['Editar a Constituição','Executar políticas monetárias e supervisionar instituições autorizadas','Representar comercialmente todos os bancos','Julgar ações trabalhistas'],k:1,e:'O BCB executa políticas do SFN e exerce supervisão prudencial/conduta dentro de suas competências.'},
+{c:'SFN',q:'A FEBRABAN é:',a:['Órgão público regulador do SFN','Entidade representativa do setor bancário','Tribunal administrativo','Autarquia federal de dados'],k:1,e:'FEBRABAN é uma entidade privada de representação do setor bancário, não um regulador estatal.'},
+{c:'SFN',q:'A adesão ao Sistema de Autorregulação Bancária da FEBRABAN é:',a:['Obrigatória para toda empresa do país','Facultativa/voluntária','Obrigatória apenas para clientes','Proibida para bancos'],k:1,e:'A adesão ao sistema de autorregulação é voluntária; aderentes assumem seus compromissos.'},
+{c:'SFN',q:'Uma instituição que adere à Autorregulação FEBRABAN:',a:['Passa a substituir o Banco Central','Assume os compromissos e normas do sistema de autorregulação','Deixa de obedecer leis','Pode cobrar qualquer tarifa'],k:1,e:'Autorregulação complementa padrões de conduta, mas não substitui a legislação nem a regulação estatal.'},
+{c:'SFN',q:'Sobre a CAIXA, qual associação é correta?',a:['É a ANPD','Opera as Loterias Federais em regime de exclusividade','É o CMN','É uma empresa de cobrança privada sem função pública'],k:1,e:'A CAIXA é a operadora das Loterias Federais em regime de exclusividade.'},
+{c:'SFN',q:'O “No Me Perturbe” aparece na autorregulação principalmente ligado a:',a:['Preferências de contato/ofertas em segmentos abrangidos pela autorregulação','Cálculo do CET','Emissão de RG','Taxa Selic'],k:0,e:'O mecanismo está ligado a bloqueio/preferência de contatos comerciais nos segmentos abrangidos pelo sistema.'},
+
+// LGPD
+{c:'LGPD',q:'Qual dos itens abaixo é dado pessoal sensível pela LGPD?',a:['Cor favorita','Dado biométrico vinculado a uma pessoa','Número de uma agência bancária sem qualquer relação pessoal','Temperatura da cidade'],k:1,e:'Dados biométricos vinculados a uma pessoa natural são dados pessoais sensíveis.'},
+{c:'LGPD',q:'Qual item NÃO é exemplo típico de dado pessoal sensível?',a:['Opinião política','Informação de saúde','Origem racial ou étnica','Marca de celular preferida'],k:3,e:'Preferência por marca de celular não integra, por si só, as categorias legais de dados sensíveis.'},
+{c:'LGPD',q:'Na LGPD, controlador é quem:',a:['Decide sobre o tratamento de dados pessoais','Apenas executa ordens técnicas em nome de outro','É necessariamente o titular','Sempre é a ANPD'],k:0,e:'Controlador é a pessoa natural ou jurídica a quem competem as decisões referentes ao tratamento.'},
+{c:'LGPD',q:'Operador é quem:',a:['Decide soberanamente todas as finalidades do tratamento','Realiza o tratamento de dados pessoais em nome do controlador','Fiscaliza o Banco Central','É o consumidor'],k:1,e:'Operador trata os dados em nome do controlador, dentro das instruções e contexto aplicáveis.'},
+{c:'LGPD',q:'O encarregado (DPO), de forma simplificada, atua como:',a:['Canal de comunicação entre controlador, titulares e ANPD','Juiz das relações de consumo','Agente de crédito obrigatório','Auditor do Banco Central'],k:0,e:'O encarregado é o canal de comunicação previsto na LGPD e também recebe/orienta questões relativas ao tratamento.'},
+{c:'LGPD',q:'A ANPD é responsável por:',a:['Fixar a taxa Selic','Zelar, regulamentar e fiscalizar a proteção de dados pessoais','Emitir CCB','Administrar a folha de pagamento de empresas privadas'],k:1,e:'A Autoridade Nacional de Proteção de Dados exerce competências de orientação, regulamentação e fiscalização da LGPD.'},
+{c:'LGPD',q:'Consentimento é:',a:['A única base legal possível para qualquer tratamento','Uma das bases legais possíveis; nem todo tratamento depende dele','Irrelevante na LGPD','Obrigatório apenas para dados públicos'],k:1,e:'A LGPD prevê várias bases legais. Consentimento é uma delas, não a única.'},
+{c:'LGPD',q:'O princípio da necessidade orienta a empresa a:',a:['Coletar todos os dados possíveis “por garantia”','Limitar o tratamento ao mínimo necessário para a finalidade','Guardar dados para sempre','Compartilhar dados com qualquer parceiro'],k:1,e:'Necessidade = tratar apenas os dados pertinentes, proporcionais e não excessivos para a finalidade.'},
+{c:'LGPD',q:'Titular de dados é:',a:['A pessoa natural a quem os dados pessoais se referem','Sempre o banco','Sempre a ANPD','A empresa de tecnologia'],k:0,e:'Titular é a pessoa natural relacionada aos dados pessoais.'},
+{c:'LGPD',q:'Qual prática combina melhor com segurança e prevenção na LGPD?',a:['Acesso indiscriminado aos dados','Controle de acesso e medidas para prevenir incidentes','Compartilhamento por grupo aberto','Guardar senhas em planilha pública'],k:1,e:'Segurança e prevenção exigem medidas técnicas e administrativas adequadas para reduzir riscos.'},
+
+// Atendimento
+{c:'Atendimento',q:'Pelo Decreto do SAC, a demanda do consumidor deve ter resposta em até:',a:['24 horas em todos os casos','3 dias úteis','7 dias corridos','30 dias corridos'],k:2,e:'O prazo geral de resposta à demanda no SAC é de até 7 dias corridos.'},
+{c:'Atendimento',q:'Nas instituições financeiras abrangidas pela regra do CMN, a Ouvidoria deve responder de forma conclusiva em até:',a:['2 dias corridos','5 dias corridos','10 dias úteis','30 dias úteis'],k:2,e:'O prazo máximo de resposta conclusiva da Ouvidoria é de 10 dias úteis.'},
+{c:'Atendimento',q:'No Consumidor.gov.br, a empresa participante tem, em regra, até:',a:['24 horas','5 dias','10 dias para responder','60 dias'],k:2,e:'Na plataforma Consumidor.gov.br, a empresa tem até 10 dias para responder à reclamação.'},
+{c:'Atendimento',q:'Qual é a melhor distinção entre SAC e Ouvidoria?',a:['São exatamente o mesmo canal','SAC é canal primário de atendimento; Ouvidoria é instância interna final para demandas não resolvidas satisfatoriamente','Ouvidoria só vende produtos','SAC é órgão público'],k:1,e:'A Ouvidoria atua como instância final interna, enquanto o SAC é um canal primário de atendimento e solução.'},
+{c:'Atendimento',q:'Uma solicitação de cancelamento recebida pelo SAC deve ser tratada:',a:['Como assunto sem prioridade e sem protocolo','Conforme as regras aplicáveis ao SAC e ao produto, com registro e providência adequada','Somente presencialmente em qualquer caso','Apenas após 30 dias'],k:1,e:'O SAC deve registrar e tratar a demanda conforme o Decreto e as regras específicas do serviço/produto.'},
+
+// Crédito, risco, contrato, PLD
+{c:'Crédito/Risco',q:'Risco de crédito é principalmente o risco de:',a:['O cliente mudar de endereço','O devedor não cumprir a obrigação como contratado','A taxa Selic existir','A empresa trocar de logotipo'],k:1,e:'Risco de crédito está ligado à possibilidade de inadimplemento ou perda decorrente da obrigação de crédito.'},
+{c:'Crédito/Risco',q:'Na análise de crédito, margem disponível significa:',a:['Aprovação automática','Apenas um dos elementos; outros critérios de risco e elegibilidade ainda podem ser avaliados','Proibição de analisar renda','Ausência de contrato'],k:1,e:'Ter margem não elimina os demais critérios de risco, cadastro, política e elegibilidade.'},
+{c:'Crédito/Risco',q:'Idoneidade, em análise de crédito/cadastro, está mais relacionada a:',a:['Confiabilidade, reputação e coerência da conduta/informações','Taxa de câmbio','Tamanho da parcela apenas','Cor do cartão'],k:0,e:'Idoneidade remete a confiabilidade e boa reputação/conduta dentro da avaliação permitida.'},
+{c:'Crédito/Risco',q:'Quem é o credor em uma operação?',a:['Quem deve pagar','Quem tem o direito de receber a obrigação','O titular dos dados necessariamente','O empregador em qualquer contrato'],k:1,e:'Credor é a parte titular do crédito, isto é, quem tem direito ao recebimento.'},
+{c:'Crédito/Risco',q:'Mutuário é:',a:['Quem recebe o valor no contrato de mútuo e assume a devolução','O fiscal da ANPD','Um tipo de tarifa','O órgão regulador'],k:0,e:'Mutuário é quem recebe o bem fungível/dinheiro no mútuo e se obriga à restituição nos termos pactuados.'},
+{c:'Crédito/Risco',q:'Nota promissória é, em essência:',a:['Uma promessa de pagamento','Uma ordem judicial','Um relatório de LGPD','Um tipo de margem'],k:0,e:'A nota promissória contém promessa de pagamento de quantia determinada, observados seus requisitos.'},
+{c:'Crédito/Risco',q:'Avalista e fiador:',a:['São sempre exatamente a mesma figura jurídica','São garantidores, mas pertencem a institutos jurídicos diferentes','São ambos órgãos do SFN','Não têm relação com garantia'],k:1,e:'Aval e fiança são garantias distintas; por isso os termos não são tecnicamente sinônimos.'},
+{c:'Crédito/Risco',q:'Uma movimentação incompatível com o perfil do cliente pode ser relevante para:',a:['PLD/FT e análise de atipicidade','Definir a cor do cartão','Eliminar cadastro','Ignorar controles'],k:0,e:'Atipicidade e incompatibilidade com perfil são sinais que podem exigir análise adicional em PLD/FT.'},
+{c:'Crédito/Risco',q:'Na Circular BCB 3.978/2020, o prazo mínimo de conservação de diversos registros previstos na norma é de:',a:['1 ano','2 anos','5 anos','10 anos'],k:3,e:'A norma estabelece, para os registros previstos, conservação por no mínimo 10 anos, conforme o marco de contagem aplicável.'},
+{c:'Crédito/Risco',q:'KYC (“Conheça seu Cliente”) está ligado a:',a:['Identificar e qualificar o cliente e entender o relacionamento/risco','Calcular somente juros compostos','Dispensar cadastro','Substituir a LGPD'],k:0,e:'KYC envolve identificação, qualificação e compreensão do perfil/relacionamento dentro das regras de PLD/FT.'},
+{c:'Crédito/Risco',q:'Sigilo e proteção de dados significam que:',a:['Informação cadastral pode ser compartilhada livremente se ajudar uma venda','O acesso e compartilhamento devem ter fundamento e respeitar as regras aplicáveis','Dados bancários são sempre públicos','Correspondente não precisa cuidar de dados'],k:1,e:'Dados financeiros e pessoais exigem tratamento conforme sigilo, LGPD e regras do relacionamento.'},
+
+// Extras
+{c:'Extras',q:'CDC-I significa:',a:['Crédito Direto ao Consumidor com Interveniência','Cadastro Digital Central Imediato','Custo Direto de Capital Interno','Crédito de Depósito Compulsório'],k:0,e:'CDC-I = Crédito Direto ao Consumidor com Interveniência.'},
+{c:'Extras',q:'Portabilidade de crédito é:',a:['Transferência de uma operação de crédito para outra instituição seguindo regras próprias','Qualquer empréstimo novo','Cancelamento automático da dívida','Uma tarifa'],k:0,e:'Portabilidade é um processo regulado de transferência da operação, não apenas uma nova contratação qualquer.'},
+{c:'Extras',q:'Cadastro Positivo é melhor descrito como:',a:['Lista exclusiva de inadimplentes','Base/histórico de informações de crédito e pagamentos nos termos da lei','Cadastro de dados sensíveis de saúde','Sistema de loteria'],k:1,e:'Cadastro Positivo registra histórico de crédito/pagamentos conforme a legislação específica.'}
+];
+
+const topicOrder=['CDC','Consignado','Matemática','SFN','LGPD','Atendimento','Crédito/Risco','Extras'];
+const labels={'CDC':'CDC / abusivas','Consignado':'Consignado','Matemática':'Matemática','SFN':'SFN / FEBRABAN','LGPD':'LGPD','Atendimento':'SAC / Ouvidoria','Crédito/Risco':'Crédito / risco','Extras':'Extras'};
+let state={questions:[],i:0,score:0,answered:false,title:''};
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildButtons(){const box=document.getElementById('quizButtons');
+  const full=document.createElement('button');full.className='btn dark';full.textContent='🎓 Simulado completo • 40';full.onclick=()=>startQuiz('Simulado completo',shuffle(BANK).slice(0,40));box.appendChild(full);
+  topicOrder.forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent=labels[t];b.onclick=()=>startQuiz(labels[t],shuffle(BANK.filter(x=>x.c===t)).slice(0,8));box.appendChild(b);});
+}
+function startQuiz(title,questions){state={questions,i:0,score:0,answered:false,title};document.getElementById('quizArea').style.display='block';document.getElementById('result').className='result';renderQuestion();document.getElementById('simulado').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderQuestion(){const q=state.questions[state.i];state.answered=false;document.getElementById('quizTitle').textContent=`${state.title} • ${state.i+1}/${state.questions.length}`;document.getElementById('quizScore').textContent=`${state.score} acertos`;document.getElementById('quizProgress').style.width=`${(state.i/state.questions.length)*100}%`;document.getElementById('questionText').textContent=q.q;const ans=document.getElementById('answers');ans.innerHTML='';q.a.forEach((txt,idx)=>{const b=document.createElement('button');b.className='answer';b.textContent=`${String.fromCharCode(65+idx)}. ${txt}`;b.onclick=()=>answer(idx,b);ans.appendChild(b);});const ex=document.getElementById('explain');ex.className='explain';ex.innerHTML='';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent=state.i===state.questions.length-1?'Ver resultado':'Próxima';}
+function answer(idx,btn){if(state.answered)return;state.answered=true;const q=state.questions[state.i];const buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.k)b.classList.add('correct')});if(idx===q.k){state.score++;}else{btn.classList.add('wrong');}document.getElementById('quizScore').textContent=`${state.score} acertos`;const ex=document.getElementById('explain');ex.innerHTML=`<b>${idx===q.k?'✅ Boa!':'❌ Pegadinha.'}</b> ${q.e}`;ex.className='explain show';document.getElementById('nextBtn').disabled=false;}
+function next(){if(!state.answered)return;if(state.i<state.questions.length-1){state.i++;renderQuestion()}else finish();}
+function finish(){document.getElementById('quizProgress').style.width='100%';document.getElementById('quizArea').style.display='none';const pct=Math.round(state.score/state.questions.length*100);const full=state.questions.length===40;const pass=full?pct>=70:pct>=75;const r=document.getElementById('result');r.className='result show';r.innerHTML=`<div class="big ${pass?'pass':'fail'}">${state.score}/${state.questions.length}</div><h3>${pass?(full?'Passaria 🎉':'Mandou bem 👏'):(full?'Ainda não — mas está perto':'Vale revisar esse tópico')}</h3><p>${pct}% de acerto.${full?' Na prova, 28/40 é a linha dos 70%.':''}</p><button class="btn primary" onclick="${full?"startQuiz('Simulado completo',shuffle(BANK).slice(0,40))":`startQuiz('${state.title}',shuffle(BANK.filter(x=>labels[x.c]==='${state.title}')).slice(0,8))`}">Refazer</button>`;try{const key='fbb110_best_'+(full?'full':state.title);const prev=Number(localStorage.getItem(key)||0);if(pct>prev)localStorage.setItem(key,pct)}catch(e){} }
+document.getElementById('nextBtn').addEventListener('click',next);buildButtons();
+</script>
+</body>
+</html>
